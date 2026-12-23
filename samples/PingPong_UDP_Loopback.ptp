@@ -1,0 +1,97 @@
+{
+  "format": "DocklightUnlimitedProject",
+  "version": "2.4",
+  "comm_mode": "Send/Receive",
+  "channel1": "UDP:LOCALHOST:10001",
+  "channel2": "COM2",
+  "serial1": {
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "stop_bits": "1",
+    "parity": "NONE",
+    "parity_error_char": 63,
+    "flow_control": "OFF"
+  },
+  "serial2": {
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "stop_bits": "1",
+    "parity": "NONE",
+    "parity_error_char": 63,
+    "flow_control": "OFF"
+  },
+  "contents_filter": 0,
+  "channel1_alias": "",
+  "channel2_alias": "",
+  "send_sequences": [
+    {
+      "name": "Ping",
+      "tokens": [
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 111}, {"kind": "BYTE", "value": 32},
+        {"kind": "BYTE", "value": 80}, {"kind": "BYTE", "value": 105},
+        {"kind": "BYTE", "value": 110}, {"kind": "BYTE", "value": 103}
+      ],
+      "repeat_enabled": false,
+      "repeat_interval_sec": 1.0,
+      "checksum_spec": "",
+      "documentation": "Sends '----o Ping' over UDP loopback."
+    },
+    {
+      "name": "Pong",
+      "tokens": [
+        {"kind": "BYTE", "value": 111}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 32},
+        {"kind": "BYTE", "value": 80}, {"kind": "BYTE", "value": 111},
+        {"kind": "BYTE", "value": 110}, {"kind": "BYTE", "value": 103}
+      ],
+      "repeat_enabled": false,
+      "repeat_interval_sec": 1.0,
+      "checksum_spec": "",
+      "documentation": "Sends 'o---- Pong' over UDP loopback."
+    }
+  ],
+  "receive_sequences": [
+    {
+      "name": "Ping received",
+      "tokens": [
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 111}, {"kind": "BYTE", "value": 32},
+        {"kind": "BYTE", "value": 80}, {"kind": "BYTE", "value": 105},
+        {"kind": "BYTE", "value": 110}, {"kind": "BYTE", "value": 103}
+      ],
+      "active": true,
+      "action_answer_index": 1,
+      "action_answer_name": "Pong",
+      "action_comment": "\"Ping\" received",
+      "action_trigger": false,
+      "action_stop": false,
+      "checksum_spec": "",
+      "checksum_mode": "OK",
+      "documentation": "Responds to Ping with Pong."
+    },
+    {
+      "name": "Pong received",
+      "tokens": [
+        {"kind": "BYTE", "value": 111}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 45},
+        {"kind": "BYTE", "value": 45}, {"kind": "BYTE", "value": 32},
+        {"kind": "BYTE", "value": 80}, {"kind": "BYTE", "value": 111},
+        {"kind": "BYTE", "value": 110}, {"kind": "BYTE", "value": 103}
+      ],
+      "active": true,
+      "action_answer_index": 0,
+      "action_answer_name": "Ping",
+      "action_comment": "\"Pong\" received",
+      "action_trigger": false,
+      "action_stop": false,
+      "checksum_spec": "",
+      "checksum_mode": "OK",
+      "documentation": "Responds to Pong with Ping."
+    }
+  ],
+  "documentation": "UDP Loopback Ping-Pong Demo Project (no COM port needed)."
+}

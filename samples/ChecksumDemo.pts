@@ -1,0 +1,8 @@
+' Docklight Unlimited Checksum Demo Script
+DL.ClearCommWindows
+DL.AddComment "MOD256 on 123456789 = " & DL.CalcChecksum("MOD256", "123456789", "A")
+DL.AddComment "CRC-DOW on 123456789 = " & DL.CalcChecksum("CRC-DOW", "123456789", "A")
+DL.AddComment "CRC-16 on 123456789 = " & DL.CalcChecksum("CRC-16", "123456789", "A")
+DL.AddComment "CRC-MODBUS (LE) on 123456789 = " & DL.CalcChecksum("CRC-MODBUS", "123456789", "A", , , False)
+DL.AddComment "CRC-CCITT on 123456789 = " & DL.CalcChecksum("CRC-CCITT", "123456789", "A")
+DL.AddComment "CRC-32 on 123456789 = " & DL.CalcChecksum("CRC-32", "123456789", "A")
